@@ -1,0 +1,343 @@
+<!-- // creating a portfoliao website
+// index.html
+//user name: Faiz Ul Hassan a software engineer 
+
+//user info area with image and details
+//about me section
+//projects section with links to github
+//contact form section
+//footer with social media links -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Faiz Ul Hassan - Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Extra styles for greeting and profile alignment */
+        .greeting {
+            text-align: center;
+            font-size: 2.1em;
+            font-weight: bold;
+            margin-top: 28px;
+            margin-bottom: 18px;
+            color: #0097e6;
+            letter-spacing: 1px;
+            text-shadow: 0 2px 16px #7ed6ff55;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+        .profile-main {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-bottom: 32px;
+        }
+        .profile-main img {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            border: 6px solid #0097e6;
+            object-fit: cover;
+            box-shadow: 0 8px 32px #7ed6ff99, 0 2px 8px #c9d6ff44;
+            background: #e0e7ef;
+            margin-bottom: 18px;
+        }
+        .profile-main .main-name {
+            font-size: 2.2em;
+            font-weight: 700;
+            color: #35424a;
+            margin-bottom: 8px;
+            text-align: center;
+            letter-spacing: 1px;
+        }
+        .profile-main .main-title {
+            font-size: 1.2em;
+            color: #0097e6;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+        .profile-main .social-buttons {
+            margin-top: 8px;
+            margin-bottom: 0;
+        }
+        @media (max-width: 600px) {
+            .greeting {
+                font-size: 1.3em;
+                margin-top: 16px;
+                margin-bottom: 10px;
+            }
+            .profile-main img {
+                width: 110px;
+                height: 110px;
+                border-width: 4px;
+            }
+            .profile-main .main-name {
+                font-size: 1.3em;
+            }
+            .profile-main .main-title {
+                font-size: 1em;
+            }
+        }
+
+        /* Waves and Dots Animation */
+        .bg-waves {
+            position: relative;
+            overflow: hidden;
+            height: 320px;
+            margin-bottom: -100px;
+        }
+        .wave1, .wave2, .wave3 {
+            position: absolute;
+            width: 100%;
+            bottom: 0;
+        }
+        .live-dots {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+        }
+        .dot {
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 50%;
+            animation: dot-blink 2s infinite;
+        }
+        @keyframes dot-blink {
+            0%, 100% {
+                transform: scale(1);
+                opacity: 0.7;
+            }
+            50% {
+                transform: scale(1.5);
+                opacity: 1;
+            }
+        }
+
+        /* Space Background Animation */
+        .space-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: -1;
+        }
+        .stars {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml;charset=utf-8,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"%3E%3Cpath fill="%23000" d="M0 0h1440v320H0z"/%3E%3C/svg%3E') repeat;
+        }
+        .shooting-star {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 50%;
+            animation: shooting 2s infinite;
+        }
+        @keyframes shooting {
+            0% {
+                transform: translateY(0) scale(1);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh) scale(0);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="space-bg">
+        <div class="stars"></div>
+        <div class="shooting-star" style="left: 20vw; animation-delay: 0s;"></div>
+        <div class="shooting-star" style="left: 60vw; animation-delay: 1.2s;"></div>
+        <div class="shooting-star" style="left: 80vw; animation-delay: 2.1s;"></div>
+    </div>
+    <div class="bg-waves">
+        <svg class="wave1" viewBox="0 0 1440 320" preserveAspectRatio="none">
+            <path fill="#7ed6ff" fill-opacity="0.45" d="M0,160L60,154.7C120,149,240,139,360,154.7C480,171,600,213,720,218.7C840,224,960,192,1080,181.3C1200,171,1320,181,1380,186.7L1440,192L1440,320L1380,320C1320,320,1200,320,1080,320C960,320,840,320,720,320C600,320,480,320,360,320C240,320,120,320,60,320L0,320Z"></path>
+        </svg>
+        <svg class="wave2" viewBox="0 0 1440 320" preserveAspectRatio="none">
+            <path fill="#0097e6" fill-opacity="0.25" d="M0,224L60,197.3C120,171,240,117,360,122.7C480,128,600,192,720,197.3C840,203,960,149,1080,133.3C1200,117,1320,139,1380,149.3L1440,160L1440,320L1380,320C1320,320,1200,320,1080,320C960,320,840,320,720,320C600,320,480,320,360,320C240,320,120,320,60,320L0,320Z"></path>
+        </svg>
+        <svg class="wave3" viewBox="0 0 1440 320" preserveAspectRatio="none">
+            <path fill="#c9d6ff" fill-opacity="0.18" d="M0,288L60,272C120,256,240,224,360,197.3C480,171,600,149,720,154.7C840,160,960,192,1080,197.3C1200,203,1320,181,1380,170.7L1440,160L1440,320L1380,320C1320,320,1200,320,1080,320C960,320,840,320,720,320C600,320,480,320,360,320C240,320,120,320,60,320L0,320Z"></path>
+        </svg>
+        <!-- Add floating animated dots for extra "live" effect -->
+        <div class="live-dots">
+            <span class="dot" style="left:10vw;animation-delay:0s;"></span>
+            <span class="dot" style="left:30vw;animation-delay:2s;"></span>
+            <span class="dot" style="left:60vw;animation-delay:1s;"></span>
+            <span class="dot" style="left:80vw;animation-delay:3s;"></span>
+            <span class="dot" style="left:50vw;animation-delay:1.5s;"></span>
+        </div>
+    </div>
+    <div class="greeting">
+        Welcome to my portfolio
+    </div>
+    <!-- Shortcut Tabs Navigation -->
+    <nav class="shortcut-tabs">
+        <a href="#about"><i class="fa-solid fa-user"></i> About</a>
+        <a href="#education"><i class="fa-solid fa-graduation-cap"></i> Education</a>
+        <a href="#skills"><i class="fa-solid fa-laptop-code"></i> Skills</a>
+        <a href="#projects"><i class="fa-solid fa-diagram-project"></i> Projects</a>
+        <a href="#contact"><i class="fa-solid fa-envelope"></i> Contact</a>
+    </nav>
+    <section id="about">
+        <div class="about-flex">
+            <div class="profile-main">
+                <img src="images/nano-banana-2025-09-05T06-32-42.png" alt="Faiz Ul Hassan">
+                <div class="main-name">Faiz Ul Hassan</div>
+                <div class="main-title">Software Engineer</div>
+                <div class="social-buttons">
+                    <a class="social-btn" href="https://www.linkedin.com/in/faiz-ul-hassan-87261133b?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" target="_blank" title="LinkedIn">
+                        <i class="fab fa-linkedin-in"></i>
+                    </a>
+                    <a class="social-btn" href="https://wa.me/923175829053" target="_blank" title="WhatsApp">
+                        <i class="fab fa-whatsapp"></i>
+                    </a>
+                    <a class="social-btn" href="https://github.com/Faiz-Ul-Hassan-Khalil" target="_blank" title="GitHub">
+                        <i class="fab fa-github"></i>
+                    </a>
+                </div>
+                <ul class="profile-contact-list">
+                    <li><i class="fa-solid fa-phone"></i> <a href="tel:+923175829053">+92 317 5829053</a></li>
+                    <li><i class="fa-solid fa-envelope"></i> <a href="mailto:faizulhasn2005@gmail.com">faizulhasn2005@gmail.com</a></li>
+                </ul>
+                <button id="theme-toggle"><i class="fa-solid fa-moon"></i> Toggle Dark Mode</button>
+            </div>
+            <div class="about-details">
+                <h2>About Me</h2>
+                <p>Hello! I'm Faiz Ul Hassan, a passionate software engineer with experience in web development and software design.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Education Section -->
+    <section id="education">
+        <h2><i class="fa-solid fa-graduation-cap"></i> Education</h2>
+        <div class="education-list">
+            <div class="education-card">
+                <i class="fa-solid fa-university"></i>
+                <div>
+                    <strong>Bachelor of Science in Software Engineering</strong>
+                    <p>FAST National University Of Computer and Emerging Sciences</p>
+                    <span class="edu-year"><i class="fa-regular fa-calendar"></i> 2018 - 2022</span>
+                </div>
+            </div>
+            <div class="education-card">
+                <i class="fa-solid fa-school"></i>
+                <div>
+                    <strong>Intermediate in Pre-Engineering</strong>
+                    <p>ICMS College System Peshawar</p>
+                    <span class="edu-year"><i class="fa-regular fa-calendar"></i> 2016 - 2018</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills">
+        <h2><i class="fa-solid fa-laptop-code"></i> Skills</h2>
+        <div class="skills-list">
+            <div class="skill-badge"><i class="fab fa-html5"></i> HTML5</div>
+            <div class="skill-badge"><i class="fab fa-css3-alt"></i> CSS3</div>
+            <div class="skill-badge"><i class="fab fa-js-square"></i> JavaScript</div>
+            <div class="skill-badge"><i class="fab fa-react"></i> React</div>
+            <div class="skill-badge"><i class="fab fa-node-js"></i> Node.js</div>
+            <div class="skill-badge"><i class="fa-solid fa-database"></i> SQL</div>
+            <div class="skill-badge"><i class="fab fa-python"></i> Python</div>
+            <div class="skill-badge"><i class="fab fa-git-alt"></i> Git</div>
+            <div class="skill-badge"><i class="fa-solid fa-cloud"></i> Cloud</div>
+        </div>
+    </section>
+
+    <section id="projects">
+        <h2><i class="fa-solid fa-diagram-project"></i> Projects</h2>
+        <div class="project-list">
+            <div class="project-card">
+                <i class="fa-solid fa-tasks"></i>
+                <div>
+                    <a href="https://www.github.com/faizulhassan/project1" target="_blank">Project 1</a>
+                    <p>A web application for task management.</p>
+                </div>
+            </div>
+            <div class="project-card">
+                <i class="fa-solid fa-store"></i>
+                <div>
+                    <a href="https://www.github.com/faizulhassan/project2" target="_blank">Project 2</a>
+                    <p>An e-commerce platform.</p>
+                </div>
+            </div>
+            <div class="project-card">
+                <i class="fa-solid fa-chart-line"></i>
+                <div>
+                    <a href="https://www.github.com/faizulhassan/project3" target="_blank">Project 3</a>
+                    <p>Analytics dashboard for business insights.</p>
+                </div>
+            </div>
+            <div class="project-card">
+                <i class="fa-solid fa-mobile-alt"></i>
+                <div>
+                    <a href="https://www.github.com/faizulhassan/project4" target="_blank">Project 4</a>
+                    <p>Mobile app for personal finance tracking.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section id="contact">
+      <div class="section-inner">
+        <h2><i class="fa-solid fa-envelope"></i> Contact Me</h2>
+        <form>
+          <div class="form-group">
+            <input type="text" id="name" name="name" placeholder="Your Name" required>
+            <i class="fa-solid fa-user"></i>
+          </div>
+          <div class="form-group">
+            <input type="email" id="email" name="email" placeholder="Your Email" required>
+            <i class="fa-solid fa-envelope"></i>
+          </div>
+          <div class="form-group">
+            <textarea id="message" name="message" placeholder="Your Message" required></textarea>
+            <i class="fa-solid fa-comment"></i>
+          </div>
+          <button type="submit"><i class="fa-solid fa-paper-plane"></i> Send</button>
+        </form>
+        <div class="contact-direct">
+          <p style="margin-top:22px;font-size:1.08em;">
+            <i class="fa-solid fa-envelope"></i>
+            <a href="mailto:faizulhasn2005@gmail.com" style="color:#0097e6;text-decoration:underline;">faizulhasn2005@gmail.com</a>
+          </p>
+        </div>
+        <img class="contact-graphic" src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/1f4e8.png" alt="Mail Graphic">
+      </div>
+    </section>
+    <footer>
+        <p>
+            <span>Connect with me:</span>
+            <a class="social-btn" href="https://www.linkedin.com/in/faizulhassan" target="_blank" title="LinkedIn">
+                <i class="fab fa-linkedin-in"></i>
+            </a>
+            <a class="social-btn" href="https://www.twitter.com/faizulhassan" target="_blank" title="Twitter">
+                <i class="fab fa-twitter"></i>
+            </a>
+            <a class="social-btn" href="https://www.github.com/faizulhassan" target="_blank" title="GitHub">
+                <i class="fab fa-github"></i>
+            </a>
+        </p>
+    </footer>
+    <script src="script.js"></script>
+</body>
+</html>
+
